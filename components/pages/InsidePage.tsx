@@ -190,7 +190,7 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
   const renderPrice = (dish: Dish) => {
     if (dish.variants && dish.variants.length > 0) {
       return (
-        <span className="font-serif text-[9px] md:text-[10px] font-bold text-gray-800 tracking-wider">
+        <span className="font-serif text-[8.5px] md:text-[9.5px] font-bold text-gray-800 tracking-wider">
           {dish.variants.map((v, i) => (
             <span key={i}>
               {v.price}
@@ -201,7 +201,7 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
       )
     }
     return (
-      <span className="font-serif text-[9.5px] md:text-[11px] font-bold text-gray-800 tracking-wider">
+      <span className="font-serif text-[9px] md:text-[10px] font-bold text-gray-800 tracking-wider">
         {dish.price}
       </span>
     )
@@ -209,7 +209,7 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
 
   return (
     <div 
-      className="relative aspect-[1/1.414] w-full bg-[#FFFBF4] text-[#1D1D1D] overflow-hidden flex flex-col justify-between px-5 pt-12 pb-16 md:px-7 md:pt-14 md:pb-20 select-none shadow-md border animate-fade-in" 
+      className="relative aspect-[1/1.414] w-full bg-[#FFFBF4] text-[#1D1D1D] overflow-hidden flex flex-col justify-between px-5 pt-10 pb-14 md:px-7 md:pt-12 md:pb-16 select-none shadow-md border animate-fade-in" 
       id={`menu-page-${pageNumber}`}
     >
       {/* Decorative Wave/Curve Container at Top with left food image */}
@@ -234,16 +234,16 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
       </div>
 
       {/* Main Grid Content */}
-      <div className="grid grid-cols-2 gap-3 md:gap-4 mt-6 mb-4 items-start overflow-hidden flex-1 content-start">
+      <div className="grid grid-cols-2 gap-3 md:gap-4 mt-5 mb-2 items-start overflow-hidden flex-1 content-start">
         {/* Left Column */}
-        <div className="flex flex-col gap-2 md:gap-2.5">
+        <div className="flex flex-col gap-1.5 md:gap-2">
           {leftCats.map((cat, idx) => (
             <div 
               key={idx} 
-              className="border border-[#C89F3E]/60 rounded-lg py-2 px-2.5 bg-white/40 shadow-sm relative animate-fade-in"
+              className="border border-[#C89F3E]/60 rounded-lg py-1.5 px-2 bg-white/40 shadow-sm relative animate-fade-in"
             >
               {/* Category Header */}
-              <h3 className="font-serif text-[11px] md:text-[12.5px] font-extrabold text-[#800000] mb-2 tracking-wide border-b border-[#C89F3E]/30 pb-1.5 uppercase flex justify-between items-center">
+              <h3 className="font-serif text-[10px] md:text-[11.5px] font-extrabold text-[#800000] mb-1.5 tracking-wide border-b border-[#C89F3E]/30 pb-1 uppercase flex justify-between items-center">
                 <span>{cat.title}</span>
                 {cat.title.toLowerCase().includes('non-veg') && (
                   <span className="text-[7px] bg-red-100 text-red-700 px-1 py-0.2 rounded border border-red-200 font-bold">NON-VEG</span>
@@ -261,12 +261,12 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
                   cat.items.map((dish) => (
                     <div 
                       key={dish.id} 
-                      className={`flex flex-col justify-center py-0.5 ${!dish.is_available ? 'opacity-40' : ''}`}
+                      className={`flex flex-col justify-center py-px ${!dish.is_available ? 'opacity-40' : ''}`}
                     >
                       <div className="flex justify-between items-center">
                         <div className="min-w-0 mr-2 flex-1">
                           {renderVegBadge(dish.is_veg)}
-                          <span className="inline-block align-middle font-sans font-bold text-[9.5px] md:text-[11px] text-[#222] tracking-wide leading-none">
+                          <span className="inline-block align-middle font-sans font-bold text-[9px] md:text-[10px] text-[#222] tracking-wide leading-none">
                             {dish.name}
                           </span>
                           {!dish.is_available && (
@@ -276,7 +276,7 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
                         {renderPrice(dish)}
                       </div>
                       {dish.description && (
-                        <p className="text-[7.5px] md:text-[8px] text-gray-500 italic leading-tight pr-2 truncate">
+                        <p className="text-[7px] md:text-[7.5px] text-gray-500 italic leading-tight pr-2 truncate">
                           {dish.description}
                         </p>
                       )}
@@ -289,14 +289,14 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
         </div>
 
         {/* Right Column */}
-        <div className="flex flex-col gap-2 md:gap-2.5">
+        <div className="flex flex-col gap-1.5 md:gap-2">
           {rightCats.map((cat, idx) => (
             <div 
               key={idx} 
-              className="border border-[#C89F3E]/60 rounded-lg py-2 px-2.5 bg-white/40 shadow-sm relative animate-fade-in"
+              className="border border-[#C89F3E]/60 rounded-lg py-1.5 px-2 bg-white/40 shadow-sm relative animate-fade-in"
             >
               {/* Category Header */}
-              <h3 className="font-serif text-[11px] md:text-[12.5px] font-extrabold text-[#800000] mb-2 tracking-wide border-b border-[#C89F3E]/30 pb-1.5 uppercase flex justify-between items-center">
+              <h3 className="font-serif text-[10px] md:text-[11.5px] font-extrabold text-[#800000] mb-1.5 tracking-wide border-b border-[#C89F3E]/30 pb-1 uppercase flex justify-between items-center">
                 <span>{cat.title}</span>
                 {cat.title.toLowerCase().includes('veg') && !cat.title.toLowerCase().includes('non-veg') && (
                   <span className="text-[7px] bg-green-100 text-green-700 px-1 py-0.2 rounded border border-green-200 font-bold">VEG</span>
@@ -311,12 +311,12 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
                   cat.items.map((dish) => (
                     <div 
                       key={dish.id} 
-                      className={`flex flex-col justify-center py-0.5 ${!dish.is_available ? 'opacity-40' : ''}`}
+                      className={`flex flex-col justify-center py-px ${!dish.is_available ? 'opacity-40' : ''}`}
                     >
                       <div className="flex justify-between items-center">
                         <div className="min-w-0 mr-2 flex-1">
                           {renderVegBadge(dish.is_veg)}
-                          <span className="inline-block align-middle font-sans font-bold text-[9.5px] md:text-[11px] text-[#222] tracking-wide leading-none">
+                          <span className="inline-block align-middle font-sans font-bold text-[9px] md:text-[10px] text-[#222] tracking-wide leading-none">
                             {dish.name}
                           </span>
                           {!dish.is_available && (
@@ -326,7 +326,7 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
                         {renderPrice(dish)}
                       </div>
                       {dish.description && (
-                        <p className="text-[7.5px] md:text-[8px] text-gray-500 italic leading-tight pr-2 truncate">
+                        <p className="text-[7px] md:text-[7.5px] text-gray-500 italic leading-tight pr-2 truncate">
                           {dish.description}
                         </p>
                       )}
@@ -341,15 +341,15 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
 
       {/* Bottom Full Width Category (Page 3 Workout Special) */}
       {bottomFullCat && (
-        <div className="border border-[#C89F3E]/60 rounded-lg py-2 px-2.5 bg-white/40 shadow-sm mx-1 mb-5">
-          <h3 className="font-serif text-[11px] md:text-[12.5px] font-extrabold text-[#800000] mb-2 tracking-wide border-b border-[#C89F3E]/30 pb-1.5 uppercase">
+        <div className="border border-[#C89F3E]/60 rounded-lg py-1.5 px-2 bg-white/40 shadow-sm mx-1 mb-3">
+          <h3 className="font-serif text-[10px] md:text-[11.5px] font-extrabold text-[#800000] mb-1.5 tracking-wide border-b border-[#C89F3E]/30 pb-1 uppercase">
             {bottomFullCat.title}
           </h3>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1">
             {bottomFullCat.items.map((dish) => (
               <div 
                 key={dish.id} 
-                className={`flex flex-col justify-center py-0.5 ${!dish.is_available ? 'opacity-40' : ''}`}
+                className={`flex flex-col justify-center py-px ${!dish.is_available ? 'opacity-40' : ''}`}
               >
                 <div className="flex justify-between items-center">
                   <div className="min-w-0 mr-2">
@@ -364,7 +364,7 @@ export default function InsidePage({ pageNumber, categories, dishes }: InsidePag
                   {renderPrice(dish)}
                 </div>
                 {dish.description && (
-                  <p className="text-[7.5px] md:text-[8px] text-gray-500 italic leading-tight pr-2 truncate">
+                  <p className="text-[7px] md:text-[7.5px] text-gray-500 italic leading-tight pr-2 truncate">
                     {dish.description}
                   </p>
                 )}

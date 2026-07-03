@@ -310,8 +310,14 @@ export const useMenuStore = create<MenuState>((set, get) => ({
     set({ categories: updated })
 
     try {
-      // Perform updates sequentially or in a single batch if possible
-      const updates = updated.map(c => 
+      // Find which categories actually changed their order_index
+      const changed = updated.filter(c => {
+        const original = originalCategories.find(orig => orig.id === c.id)
+        return !original || original.order_index !== c.order_index
+      })
+
+      // Perform updates only for changed rows
+      const updates = changed.map(c => 
         supabase
           .from('categories')
           .update({ order_index: c.order_index })
@@ -346,7 +352,14 @@ export const useMenuStore = create<MenuState>((set, get) => ({
     set({ dishes: newDishes })
 
     try {
-      const updates = updatedDishesForCat.map(d => 
+      // Find which dishes actually changed their order_index
+      const changed = updatedDishesForCat.filter(d => {
+        const original = originalDishes.find(orig => orig.id === d.id)
+        return !original || original.order_index !== d.order_index
+      })
+
+      // Perform updates only for changed rows
+      const updates = changed.map(d => 
         supabase
           .from('dishes')
           .update({ order_index: d.order_index })
